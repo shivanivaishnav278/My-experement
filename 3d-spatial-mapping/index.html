@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Labs | 3D Spatial Mapping of Electric Fields and Potential</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER (Matches Virtual Labs Portal Format) -->
+    <header class="vl-header">
+        <button class="vl-menu-btn" id="menuToggleBtn" aria-label="Toggle navigation sidebar" title="Toggle Sidebar">
+            &#9776;
+        </button>
+
+        <a class="vl-brand" href="#aim" id="brandHomeLink">
+            <!-- Virtual Labs SVG Logo -->
+            <svg class="vl-logo-svg" viewBox="0 0 230 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Virtual Labs - An MoE Govt of India Initiative">
+                <!-- Monitor / Flask Icon -->
+                <rect x="3" y="4" width="54" height="36" rx="5" fill="#ffffff" stroke="#3784a5" stroke-width="2.5"/>
+                <rect x="24" y="40" width="12" height="5" fill="#3784a5"/>
+                <rect x="16" y="45" width="28" height="3" rx="1.5" fill="#3784a5"/>
+                <!-- Green Conical Flask -->
+                <path d="M25 10 H35 V17 L44 33 C45 35 43.5 37 41 37 H19 C16.5 37 15 35 16 33 L25 17 Z" fill="#68a93e"/>
+                <!-- Subtle Gears inside Flask -->
+                <circle cx="27" cy="29" r="3.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="2 1.2"/>
+                <circle cx="34.5" cy="31" r="2.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="1.6 1"/>
+                <!-- Wordmark -->
+                <text x="66" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#68a93e">Virtual</text>
+                <text x="66" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#3784a5">Labs</text>
+                <text x="6" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#4f5b66">An MoE Govt of India Initiative</text>
+            </svg>
+        </a>
+
+        <div class="vl-header-meta">
+            <span class="vl-badge">3D Electrostatics Lab</span>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+        <a href="#aim" onclick="return false;">Physical Sciences</a>
+        <span class="sep">&rsaquo;</span>
+        <a href="#aim" onclick="return false;">Electrostatics</a>
+        <span class="sep">&rsaquo;</span>
+        <span>Experiments</span>
+    </nav>
+
+    <!-- MAIN SHELL -->
+    <div class="vl-shell">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="vl-sidebar" id="sidebar">
+            <ul class="vl-nav-list">
+                <li><button class="vl-nav-link active" data-section="aim">Aim</button></li>
+                <li><button class="vl-nav-link" data-section="theory">Theory</button></li>
+                <li><button class="vl-nav-link" data-section="pretest">Pretest</button></li>
+                <li><button class="vl-nav-link" data-section="procedure">Procedure</button></li>
+                <li><button class="vl-nav-link" data-section="simulation">Simulation</button></li>
+                <li><button class="vl-nav-link" data-section="posttest">Posttest</button></li>
+                <li><button class="vl-nav-link" data-section="references">References</button></li>
+                <li><button class="vl-nav-link" data-section="feedback">Feedback</button></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="vl-content">
+            <h1 class="vl-exp-title">
+                3D Spatial Mapping of Electric Fields and Potential Around Arbitrary Charge Configurations
+            </h1>
+
+            <!-- ==================== AIM ==================== -->
+            <section class="vl-section active" id="aim">
+                <h2>Aim</h2>
+                <p>
+                    To map and visualize the three-dimensional (3D) spatial distribution of the electric field
+                    vector <strong>E(x, y, z)</strong> and scalar electric potential <strong>V(x, y, z)</strong>
+                    produced by arbitrary discrete charge configurations in 3D space.
+                </p>
+
+                <div class="vl-card">
+                    <h3>Learning Objectives</h3>
+                    <ul class="vl-list">
+                        <li>Verify the <strong>Principle of Superposition</strong> in three dimensions for multiple positive and negative point charges.</li>
+                        <li>Inspect <strong>3D electric field streamlines</strong> and <strong>3D field vector lattices</strong> around symmetric and asymmetric charge assemblies (dipole, quadrupole, tetrahedron, charged ring, and parallel plates).</li>
+                        <li>Analyze <strong>equipotential contour lines</strong> across movable 2D spatial cross-section planes (XY, XZ, YZ) slicing through 3D space.</li>
+                        <li>Measure quantitative values of <em>E<sub>x</sub>, E<sub>y</sub>, E<sub>z</sub>, |E|</em>, and <em>V</em> at arbitrary 3D probe coordinates and verify that <strong>E</strong> is perpendicular to equipotential surfaces.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ==================== THEORY ==================== -->
+            <section class="vl-section" id="theory">
+                <h2>Theory</h2>
+
+                <h3>1. 3D Electric Field Due to a Point Charge</h3>
+                <p>
+                    According to Coulomb's Law, a stationary point charge <em>q<sub>i</sub></em> located at position vector
+                    <strong>r<sub>i</sub></strong> = (<em>x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub></em>) produces an electric field at an observation point
+                    <strong>r</strong> = (<em>x, y, z</em>) given by:
+                </p>
+                <div class="vl-formula">
+                    <span class="vec">E</span><sub>i</sub>(<span class="vec">r</span>) =
+                    <span class="vl-frac"><span>1</span><span>4&pi;&varepsilon;<sub>0</sub></span></span>
+                    <span class="vl-frac"><span>q<sub>i</sub> (<span class="vec">r</span> &minus; <span class="vec">r</span><sub>i</sub>)</span><span>|<span class="vec">r</span> &minus; <span class="vec">r</span><sub>i</sub>|<sup>3</sup></span></span>
+                </div>
+                <p>
+                    where <em>k<sub>e</sub></em> = 1/(4&pi;&varepsilon;<sub>0</sub>) &approx; 8.98755 &times; 10<sup>9</sup> N&middot;m<sup>2</sup>/C<sup>2</sup>.
+                    When charges are expressed in microcoulombs (&mu;C) and distances in meters (m), <em>|E|</em> is conveniently measured in kN/C.
+                </p>
+
+                <h3>2. Principle of Superposition in 3D</h3>
+                <p>
+                    For an arbitrary configuration of <em>N</em> point charges {<em>q<sub>1</sub>, q<sub>2</sub>, ..., q<sub>N</sub></em>}
+                    distributed anywhere in 3D space, the net electric field is the vector sum of individual contributions:
+                </p>
+                <div class="vl-formula">
+                    <span class="vec">E</span>(<span class="vec">r</span>) = &Sigma;<sub>i=1..N</sub> <span class="vec">E</span><sub>i</sub>(<span class="vec">r</span>) =
+                    E<sub>x</sub><span class="vec">i</span> + E<sub>y</sub><span class="vec">j</span> + E<sub>z</sub><span class="vec">k</span>
+                </div>
+
+                <h3>3. 3D Scalar Electric Potential</h3>
+                <p>
+                    Electric potential <em>V(x, y, z)</em> is a scalar field representing electrostatic potential energy per unit positive test charge
+                    (in kV for &mu;C and m):
+                </p>
+                <div class="vl-formula">
+                    V(<span class="vec">r</span>) =
+                    <span class="vl-frac"><span>1</span><span>4&pi;&varepsilon;<sub>0</sub></span></span>
+                    &Sigma;<sub>i=1..N</sub>
+                    <span class="vl-frac"><span>q<sub>i</sub></span><span>|<span class="vec">r</span> &minus; <span class="vec">r</span><sub>i</sub>|</span></span>
+                </div>
+
+                <h3>4. Gradient Relation &amp; Equipotential Surfaces</h3>
+                <p>
+                    The electric field vector is the negative spatial gradient of the electric potential:
+                </p>
+                <div class="vl-formula">
+                    <span class="vec">E</span> = &minus;&nabla;V = &minus;(
+                    <span class="vl-frac"><span>&part;V</span><span>&part;x</span></span><span class="vec">i</span> +
+                    <span class="vl-frac"><span>&part;V</span><span>&part;y</span></span><span class="vec">j</span> +
+                    <span class="vl-frac"><span>&part;V</span><span>&part;z</span></span><span class="vec">k</span> )
+                </div>
+                <p>
+                    Consequently, electric field lines always intersect <strong>equipotential surfaces</strong> (and their 2D cross-section contour curves)
+                    at right angles, pointing from higher potential toward lower potential.
+                </p>
+
+                <div class="vl-card">
+                    <h3>Characteristic Spatial Decay</h3>
+                    <ul class="vl-list">
+                        <li><strong>Monopole (Net Charge &ne; 0):</strong> <em>|E| &prop; 1/r<sup>2</sup></em>, <em>V &prop; 1/r</em>.</li>
+                        <li><strong>Electric Dipole (Net Charge = 0):</strong> <em>|E| &prop; 1/r<sup>3</sup></em>, <em>V &prop; cos(&theta;)/r<sup>2</sup></em> in the far field.</li>
+                        <li><strong>Electric Quadrupole:</strong> <em>|E| &prop; 1/r<sup>4</sup></em>, <em>V &prop; 1/r<sup>3</sup></em> in the far field.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ==================== PRETEST ==================== -->
+            <section class="vl-section" id="pretest">
+                <h2>Pretest</h2>
+                <p>Answer the following conceptual questions before running the 3D simulation.</p>
+                <div id="pretestContainer"></div>
+                <button class="btn" id="submitPretestBtn">Submit Pretest</button>
+                <button class="btn btn-secondary" id="resetPretestBtn">Reset</button>
+                <p class="quiz-summary" id="pretestSummary"></p>
+            </section>
+
+            <!-- ==================== PROCEDURE ==================== -->
+            <section class="vl-section" id="procedure">
+                <h2>Procedure</h2>
+                <ol class="vl-list">
+                    <li>Navigate to the <strong>Simulation</strong> tab from the left sidebar.</li>
+                    <li>Select a predefined 3D charge assembly (e.g., <em>3D Electric Dipole</em>, <em>Quadrupole</em>, <em>3D Tetrahedron</em>, or <em>Charged Ring</em>) or build your own arbitrary configuration by entering charge <em>q</em> (&mu;C) and coordinates (<em>x, y, z</em>) in meters.</li>
+                    <li>Drag directly on the 3D canvas to orbit the camera in space, and use the mouse wheel (or Zoom buttons) to inspect the configuration from multiple angles.</li>
+                    <li>Enable or toggle the visualization layers: <strong>3D Field Lines</strong>, <strong>3D Vector Grid</strong>, <strong>Potential Slice Plane</strong>, and <strong>Equipotential Contours</strong>.</li>
+                    <li>Switch the cross-section plane orientation between <strong>XY (Z-slice)</strong>, <strong>XZ (Y-slice)</strong>, and <strong>YZ (X-slice)</strong> and slide the plane offset to scan through the 3D volume.</li>
+                    <li>Click anywhere on the active slice plane (or adjust the <strong>3D Probe X, Y, Z</strong> sliders) to place the green sensor probe at an observation point.</li>
+                    <li>Observe the live readout for <em>E<sub>x</sub>, E<sub>y</sub>, E<sub>z</sub>, |E|</em>, and <em>V</em>, then click <strong>Record Reading</strong> to log data into the Observation Table.</li>
+                    <li>Compare field decay and equipotential geometry across different configurations and export your recorded observations as CSV if required.</li>
+                </ol>
+            </section>
+
+            <!-- ==================== SIMULATION ==================== -->
+            <section class="vl-section" id="simulation">
+                <h2>3D Electric Field &amp; Potential Spatial Mapper</h2>
+
+                <div class="sim-workbench">
+                    <!-- Left: 3D Stage -->
+                    <div class="sim-stage-card">
+                        <div class="sim-toolbar">
+                            <div class="sim-toolbar-group">
+                                <label for="presetSelect"><strong>Preset:</strong></label>
+                                <select id="presetSelect">
+                                    <option value="dipole">3D Electric Dipole</option>
+                                    <option value="quadrupole">Planar Quadrupole</option>
+                                    <option value="tetrahedron">3D Tetrahedron</option>
+                                    <option value="ring">Charged Ring (3D)</option>
+                                    <option value="triplet">Asymmetric Triplet</option>
+                                    <option value="plates">Parallel Plates (3D)</option>
+                                </select>
+                                <button class="btn btn-sm" id="loadPresetBtn">Load Preset</button>
+                                <button class="btn btn-sm btn-danger" id="clearChargesBtn">Clear All</button>
+                            </div>
+                            <div class="sim-toolbar-group" style="margin-left:auto;">
+                                <button class="btn btn-sm btn-secondary" id="zoomInBtn" title="Zoom In">+</button>
+                                <button class="btn btn-sm btn-secondary" id="zoomOutBtn" title="Zoom Out">&minus;</button>
+                                <button class="btn btn-sm btn-secondary" id="resetCamBtn">Reset View</button>
+                            </div>
+                        </div>
+
+                        <div class="sim-canvas-wrap">
+                            <canvas id="field3dCanvas"></canvas>
+                            <div class="sim-hud-top">
+                                <div class="sim-hud-pill" id="hudConfigInfo">Charges: 2 | Drag to Orbit &bull; Scroll to Zoom</div>
+                                <div class="sim-hud-pill">Click slice plane to place 3D Probe</div>
+                            </div>
+                        </div>
+
+                        <div class="sim-legend-bar">
+                            <div class="legend-items">
+                                <span><span class="dot dot-pos"></span>Positive (+q)</span>
+                                <span><span class="dot dot-neg"></span>Negative (&minus;q)</span>
+                                <span><span class="dot dot-probe"></span>3D Probe</span>
+                            </div>
+                            <div class="colorbar-wrap">
+                                <span>&minus;V</span>
+                                <div class="colorbar" title="Electric Potential Heatmap Scale"></div>
+                                <span>+V (kV)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Controls & Readouts -->
+                    <div class="sim-panel">
+                        <!-- Add Arbitrary 3D Charge -->
+                        <div class="panel-box">
+                            <h4>Add Arbitrary 3D Charge</h4>
+                            <div class="control-grid">
+                                <div class="control-field">
+                                    <label for="addQ">Charge q (&mu;C)</label>
+                                    <input type="number" id="addQ" value="4" min="-10" max="10" step="0.5">
+                                </div>
+                                <div class="control-field">
+                                    <label for="addX">X (m)</label>
+                                    <input type="number" id="addX" value="0" min="-2.8" max="2.8" step="0.2">
+                                </div>
+                                <div class="control-field">
+                                    <label for="addY">Y (m)</label>
+                                    <input type="number" id="addY" value="0" min="-2.8" max="2.8" step="0.2">
+                                </div>
+                                <div class="control-field">
+                                    <label for="addZ">Z (m)</label>
+                                    <input type="number" id="addZ" value="1.2" min="-2.8" max="2.8" step="0.2">
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button class="btn btn-sm" id="addChargeBtn">Add Charge</button>
+                                <button class="btn btn-sm btn-secondary" id="addRandomBtn">Random 3D</button>
+                            </div>
+                        </div>
+
+                        <!-- Active Charges & Live Editor -->
+                        <div class="panel-box">
+                            <h4>Charge Configuration (<span id="chargeCountBadge">0</span>)</h4>
+                            <div class="charge-list" id="chargeList"></div>
+                            <div id="selectedChargeEditor" style="margin-top:8px; display:none;">
+                                <div class="slider-row">
+                                    <span>q (&mu;C)</span>
+                                    <input type="range" id="editQ" min="-10" max="10" step="0.5">
+                                    <span class="slider-val" id="editQVal">0</span>
+                                </div>
+                                <div class="slider-row">
+                                    <span>X (m)</span>
+                                    <input type="range" id="editX" min="-2.8" max="2.8" step="0.1">
+                                    <span class="slider-val" id="editXVal">0</span>
+                                </div>
+                                <div class="slider-row">
+                                    <span>Y (m)</span>
+                                    <input type="range" id="editY" min="-2.8" max="2.8" step="0.1">
+                                    <span class="slider-val" id="editYVal">0</span>
+                                </div>
+                                <div class="slider-row">
+                                    <span>Z (m)</span>
+                                    <input type="range" id="editZ" min="-2.8" max="2.8" step="0.1">
+                                    <span class="slider-val" id="editZVal">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Visualization Layers & Spatial Slice -->
+                        <div class="panel-box">
+                            <h4>3D Mapping Layers &amp; Slice Plane</h4>
+                            <div class="toggle-list" style="margin-bottom:10px;">
+                                <label><input type="checkbox" id="chkFieldLines" checked> 3D Field Lines</label>
+                                <label><input type="checkbox" id="chkVectors"> 3D Vector Grid</label>
+                                <label><input type="checkbox" id="chkSlicePlane" checked> Potential Slice</label>
+                                <label><input type="checkbox" id="chkContours" checked> Equipotentials</label>
+                                <label><input type="checkbox" id="chkAxes" checked> 3D Axes</label>
+                            </div>
+
+                            <div class="control-grid" style="align-items:end;">
+                                <div class="control-field">
+                                    <label for="sliceAxis">Slice Plane</label>
+                                    <select id="sliceAxis">
+                                        <option value="z">XY Plane (Z-slice)</option>
+                                        <option value="y">XZ Plane (Y-slice)</option>
+                                        <option value="x">YZ Plane (X-slice)</option>
+                                    </select>
+                                </div>
+                                <div class="control-field">
+                                    <label for="sliceOffset">Offset: <strong id="sliceOffsetVal">0.0 m</strong></label>
+                                    <input type="range" id="sliceOffset" min="-2.5" max="2.5" step="0.1" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Probe Sensor Readout -->
+                        <div class="panel-box">
+                            <h4>3D Spatial Probe &amp; Readout</h4>
+                            <div class="slider-row">
+                                <span>Probe X</span>
+                                <input type="range" id="probeX" min="-2.9" max="2.9" step="0.1" value="0.6">
+                                <span class="slider-val" id="probeXVal">0.6 m</span>
+                            </div>
+                            <div class="slider-row">
+                                <span>Probe Y</span>
+                                <input type="range" id="probeY" min="-2.9" max="2.9" step="0.1" value="0.4">
+                                <span class="slider-val" id="probeYVal">0.4 m</span>
+                            </div>
+                            <div class="slider-row">
+                                <span>Probe Z</span>
+                                <input type="range" id="probeZ" min="-2.9" max="2.9" step="0.1" value="0.0">
+                                <span class="slider-val" id="probeZVal">0.0 m</span>
+                            </div>
+
+                            <div class="probe-readout" id="probeReadout">
+                                Position: (0.60, 0.40, 0.00) m<br>
+                                E = (0.00, 0.00, 0.00) kN/C<br>
+                                |E| = 0.00 kN/C &nbsp;|&nbsp; V = 0.00 kV
+                            </div>
+
+                            <button class="btn btn-sm" id="recordObsBtn" style="width:100%;">Record Reading to Observation Table</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observation Table -->
+                <div class="obs-section">
+                    <div class="obs-header">
+                        <h4>Observation Table (Recorded 3D Spatial Measurements)</h4>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-sm btn-secondary" id="exportCsvBtn">Export CSV</button>
+                            <button class="btn btn-sm btn-danger" id="clearObsBtn">Clear Table</button>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="obs-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Configuration</th>
+                                    <th>Probe (x, y, z) m</th>
+                                    <th>E<sub>x</sub> (kN/C)</th>
+                                    <th>E<sub>y</sub> (kN/C)</th>
+                                    <th>E<sub>z</sub> (kN/C)</th>
+                                    <th>|E| (kN/C)</th>
+                                    <th>Potential V (kV)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="obsTableBody">
+                                <tr id="obsEmptyRow">
+                                    <td colspan="8" style="color:#6c7a89;">No readings recorded yet. Position the 3D probe and click "Record Reading".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== POSTTEST ==================== -->
+            <section class="vl-section" id="posttest">
+                <h2>Posttest</h2>
+                <p>Evaluate your understanding after exploring the 3D electric field and potential simulator.</p>
+                <div id="posttestContainer"></div>
+                <button class="btn" id="submitPosttestBtn">Submit Posttest</button>
+                <button class="btn btn-secondary" id="resetPosttestBtn">Reset</button>
+                <p class="quiz-summary" id="posttestSummary"></p>
+            </section>
+
+            <!-- ==================== REFERENCES ==================== -->
+            <section class="vl-section" id="references">
+                <h2>References</h2>
+                <ol class="vl-list">
+                    <li>David J. Griffiths, <em>Introduction to Electrodynamics</em>, 4th Edition, Cambridge University Press (Chapter 2: Electrostatics) &mdash; <a href="https://www.cambridge.org/9781108420419" target="_blank" rel="noopener noreferrer">Cambridge University Press</a>.</li>
+                    <li>Edward M. Purcell &amp; David J. Morin, <em>Electricity and Magnetism</em>, 3rd Edition, Cambridge University Press &mdash; <a href="https://www.cambridge.org/Purcell-Morin" target="_blank" rel="noopener noreferrer">Cambridge University Press (Purcell-Morin)</a>.</li>
+                    <li>D. Halliday, R. Resnick &amp; J. Walker, <em>Fundamentals of Physics</em>, Wiley (Electric Field &amp; Electric Potential) &mdash; <a href="https://www.wiley.com" target="_blank" rel="noopener noreferrer">Wiley Official Catalog</a>.</li>
+                    <li>NCERT Class XII Physics, Part I, Chapters 1 &amp; 2: <em>Electric Charges and Fields</em>; <em>Electrostatic Potential and Capacitance</em> &mdash; <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">NCERT Official Textbooks (PDF)</a>.</li>
+                    <li>Samuel J. Ling, William Moebs &amp; Jeff Sanny, <em>University Physics Volume 2</em> (Open-Access Free Textbook: Electric Charges, Fields &amp; Potential) &mdash; <a href="https://openstax.org/details/books/university-physics-volume-2" target="_blank" rel="noopener noreferrer">OpenStax Free Online / PDF</a>.</li>
+                    <li>Richard P. Feynman, Robert B. Leighton &amp; Matthew Sands, <em>The Feynman Lectures on Physics, Vol. II: Mainly Electromagnetism and Matter</em> &mdash; <a href="https://www.feynmanlectures.caltech.edu/II_toc.html" target="_blank" rel="noopener noreferrer">Caltech Free Online Edition</a>.</li>
+                    <li>Virtual Labs Project &mdash; Ministry of Education (MoE), Government of India &mdash; <a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">vlab.co.in</a>.</li>
+                </ol>
+            </section>
+
+            <!-- ==================== FEEDBACK ==================== -->
+            <section class="vl-section" id="feedback">
+                <h2>Feedback</h2>
+                <p>Please share your feedback on this Virtual Labs 3D Electrostatics experiment.</p>
+
+                <form class="feedback-form" id="feedbackForm">
+                    <label>
+                        Student / User Name
+                        <input type="text" id="fbName" placeholder="Enter your full name" required>
+                    </label>
+                    <label>
+                        Institution / Roll No. (Optional)
+                        <input type="text" id="fbInst" placeholder="e.g., B.Tech / B.Sc Physics">
+                    </label>
+                    <label>
+                        Experiment Rating
+                        <select id="fbRating" required>
+                            <option value="">-- Select Rating --</option>
+                            <option value="Excellent">Excellent (5/5)</option>
+                            <option value="Very Good">Very Good (4/5)</option>
+                            <option value="Good">Good (3/5)</option>
+                            <option value="Needs Improvement">Needs Improvement (2/5)</option>
+                        </select>
+                    </label>
+                    <label>
+                        Comments / Suggestions
+                        <textarea id="fbComments" rows="4" placeholder="Write your observations or suggestions..." required></textarea>
+                    </label>
+                    <div>
+                        <button type="submit" class="btn">Submit Feedback</button>
+                    </div>
+                    <p id="fbStatus" style="font-weight:600; color:#15803d; margin-top:4px;"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <footer class="vl-footer">
+        Virtual Labs | 3D Spatial Mapping of Electric Fields &amp; Potential Around Arbitrary Charge Configurations
+    </footer>
+
+    <script defer src="sim3d.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>
